@@ -1,0 +1,65 @@
+wannan duba invide link 
+
+SELECT
+    id,
+    project_type,
+    invited_email,
+    core_slot,
+    created_at,
+    expires_at,
+    used_at,
+    revoked_at
+FROM albukhr_security.project_invitations
+WHERE lower(trim(invited_email)) =
+      'raheempharmacy51@gmail.com'
+  AND project_type = 'core'
+  AND core_slot IN (1, 2, 3)
+ORDER BY core_slot ASC;
+
+wannan kuma goge invit slot
+
+-- =========================================================
+-- ALBUKHR
+-- DELETE TEST CORE INVITATIONS
+--
+-- Target:
+-- raheempharmacy51@gmail.com
+--
+-- Slots:
+-- 1, 2, 3
+--
+-- WARNING:
+-- This permanently deletes ONLY the matching
+-- unused test invitation records.
+-- =========================================================
+
+BEGIN;
+
+
+DELETE FROM albukhr_security.project_invitations
+WHERE lower(trim(invited_email)) =
+      'raheempharmacy51@gmail.com'
+  AND project_type = 'core'
+  AND core_slot IN (1, 2, 3)
+  AND used_at IS NULL;
+
+
+-- =========================================================
+-- VERIFY
+-- =========================================================
+
+SELECT
+    id,
+    project_type,
+    invited_email,
+    core_slot,
+    created_at
+FROM albukhr_security.project_invitations
+WHERE lower(trim(invited_email)) =
+      'raheempharmacy51@gmail.com'
+  AND project_type = 'core'
+  AND core_slot IN (1, 2, 3);
+
+
+COMMIT;
+
